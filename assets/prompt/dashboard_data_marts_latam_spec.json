@@ -1,0 +1,449 @@
+{
+  "dashboard": {
+    "id": "latam-data-marts-overview",
+    "name": "Data Marts – América Latina",
+    "description": "Dashboard executivo e operacional para monitoramento de integração, governança e data marts dos países da América Latina.",
+    "language": "pt-BR",
+    "locale": "pt-BR",
+    "timezone": "America/Sao_Paulo",
+    "layout": {
+      "type": "three-column",
+      "orientation": "vertical",
+      "columns": [
+        {
+          "id": "countries",
+          "position": "left",
+          "width": "28%",
+          "title": "Países e Responsáveis",
+          "purpose": "Consultar países atendidos, códigos ISO e responsáveis locais.",
+          "components": [
+            "country_search",
+            "country_table",
+            "country_pagination"
+          ]
+        },
+        {
+          "id": "etl_pipeline",
+          "position": "center",
+          "width": "44%",
+          "title": "Processo ETL – Data Marts LATAM",
+          "purpose": "Exibir o fluxo de dados desde as fontes até a camada Data Mart.",
+          "components": [
+            "pipeline_status",
+            "etl_flow",
+            "pipeline_steps"
+          ]
+        },
+        {
+          "id": "executive_summary",
+          "position": "right",
+          "width": "28%",
+          "title": "Resumo Executivo",
+          "purpose": "Apresentar indicadores consolidados e volume de dados por país.",
+          "components": [
+            "kpi_cards",
+            "country_storage_chart",
+            "platform_health"
+          ]
+        }
+      ],
+      "responsive_behavior": {
+        "desktop": "three-columns",
+        "tablet": "two-columns-with-summary-below",
+        "mobile": "single-column-stacked"
+      }
+    },
+    "visual_theme": {
+      "mode": "dark",
+      "style": [
+        "modern",
+        "technological",
+        "futuristic",
+        "glassmorphism"
+      ],
+      "background": {
+        "base": "#06132E",
+        "gradient": [
+          "#06132E",
+          "#071D4A",
+          "#10105B"
+        ]
+      },
+      "colors": {
+        "primary": "#087BFF",
+        "secondary": "#713BFF",
+        "cyan": "#00D8FF",
+        "success": "#00D99A",
+        "warning": "#FFB547",
+        "danger": "#FF5470",
+        "text_primary": "#F4F8FF",
+        "text_secondary": "#A9BDE0",
+        "panel": "rgba(10, 35, 82, 0.68)",
+        "panel_border": "rgba(0, 174, 255, 0.55)"
+      },
+      "effects": {
+        "glassmorphism": {
+          "enabled": true,
+          "backdrop_blur_px": 14,
+          "transparency": 0.22
+        },
+        "shadows": {
+          "enabled": true,
+          "style": "soft-neon",
+          "color": "rgba(0, 153, 255, 0.22)"
+        },
+        "glow": {
+          "enabled": true,
+          "accent_colors": [
+            "#00D8FF",
+            "#713BFF"
+          ]
+        },
+        "borders": "thin luminous blue borders",
+        "corners": "rounded"
+      },
+      "typography": {
+        "font_family": "Inter, Segoe UI, sans-serif",
+        "heading_weight": 700,
+        "body_weight": 400,
+        "numeric_style": "tabular"
+      }
+    },
+    "header": {
+      "title": "Data Marts – América Latina",
+      "subtitle": "Integração, Governança e Insights para uma América Latina Conectada",
+      "navigation": [
+        "Visão Geral",
+        "Por País",
+        "Por Projeto",
+        "Qualidade"
+      ],
+      "last_update": {
+        "label": "Última Atualização",
+        "format": "DD/MM/YYYY HH:mm",
+        "value": "2026-11-17T19:30:00-03:00",
+        "status": "online"
+      },
+      "actions": [
+        "refresh"
+      ]
+    },
+    "country_registry": {
+      "search_placeholder": "Pesquisar país...",
+      "columns": [
+        {
+          "key": "iso2",
+          "label": "SIGLA",
+          "sortable": true
+        },
+        {
+          "key": "country_name",
+          "label": "PAÍS",
+          "sortable": true
+        },
+        {
+          "key": "iso3",
+          "label": "ISO-3",
+          "sortable": true
+        },
+        {
+          "key": "owner",
+          "label": "RESPONSÁVEL",
+          "sortable": true
+        }
+      ],
+      "pagination": {
+        "enabled": true,
+        "page_size": 11
+      },
+      "sample_data": [
+        {
+          "iso2": "AR",
+          "country_name": "Argentina",
+          "iso3": "ARG",
+          "owner": "Carlos Méndez"
+        },
+        {
+          "iso2": "BR",
+          "country_name": "Brasil",
+          "iso3": "BRA",
+          "owner": "Ana Souza"
+        },
+        {
+          "iso2": "CL",
+          "country_name": "Chile",
+          "iso3": "CHL",
+          "owner": "Mariana Lima"
+        },
+        {
+          "iso2": "CO",
+          "country_name": "Colômbia",
+          "iso3": "COL",
+          "owner": "Ricardo Pérez"
+        },
+        {
+          "iso2": "MX",
+          "country_name": "México",
+          "iso3": "MEX",
+          "owner": "Sofía Herrera"
+        },
+        {
+          "iso2": "PE",
+          "country_name": "Peru",
+          "iso3": "PER",
+          "owner": "Diego Ruiz"
+        },
+        {
+          "iso2": "UY",
+          "country_name": "Uruguai",
+          "iso3": "URY",
+          "owner": "Lucía Torres"
+        },
+        {
+          "iso2": "PY",
+          "country_name": "Paraguai",
+          "iso3": "PRY",
+          "owner": "Jorge Silva"
+        },
+        {
+          "iso2": "BO",
+          "country_name": "Bolívia",
+          "iso3": "BOL",
+          "owner": "Camila Rojas"
+        },
+        {
+          "iso2": "EC",
+          "country_name": "Equador",
+          "iso3": "ECU",
+          "owner": "Andrés Vargas"
+        },
+        {
+          "iso2": "VE",
+          "country_name": "Venezuela",
+          "iso3": "VEN",
+          "owner": "Gabriela Díaz"
+        }
+      ],
+      "data_note": "Os responsáveis são dados fictícios de demonstração e devem ser substituídos pelos dados oficiais."
+    },
+    "etl_pipeline": {
+      "status": {
+        "label": "Em Operação",
+        "value": "running",
+        "color": "success"
+      },
+      "stages": [
+        {
+          "id": "sources",
+          "label": "Fontes de Dados",
+          "items": [
+            {
+              "name": "Bancos",
+              "examples": [
+                "SQL Server",
+                "Oracle",
+                "PostgreSQL"
+              ]
+            },
+            {
+              "name": "Cloud",
+              "examples": [
+                "AWS",
+                "Azure",
+                "Google Cloud"
+              ]
+            },
+            {
+              "name": "Arquivos",
+              "examples": [
+                "CSV",
+                "Parquet",
+                "Excel"
+              ]
+            },
+            {
+              "name": "APIs",
+              "examples": [
+                "REST",
+                "SaaS"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "transformations",
+          "label": "Transformações (dbt)",
+          "technology": "dbt",
+          "capabilities": [
+            "Modelagem",
+            "Qualidade",
+            "Linhagem"
+          ],
+          "recommended_layers": [
+            "staging",
+            "intermediate",
+            "marts"
+          ]
+        },
+        {
+          "id": "data_mart",
+          "label": "Carga",
+          "output": "Data Mart LATAM",
+          "storage_targets": [
+            "Amazon Redshift",
+            "Snowflake",
+            "Databricks SQL"
+          ]
+        }
+      ],
+      "animation": {
+        "enabled": true,
+        "style": "flowing-data-particles",
+        "direction": "left-to-right",
+        "stages": [
+          {
+            "id": "extraction",
+            "label": "Extração",
+            "status": "completed"
+          },
+          {
+            "id": "transformation",
+            "label": "Transformação",
+            "status": "completed"
+          },
+          {
+            "id": "load",
+            "label": "Carga",
+            "status": "in_progress"
+          }
+        ],
+        "motion": {
+          "particle_flow": true,
+          "stage_pulse": true,
+          "duration_ms": 2200,
+          "respect_reduced_motion": true
+        }
+      }
+    },
+    "executive_summary": {
+      "kpis": [
+        {
+          "id": "table_count",
+          "label": "Tabelas",
+          "value": 42,
+          "unit": "tabelas",
+          "trend": {
+            "direction": "up",
+            "value": 2,
+            "unit": "%"
+          }
+        },
+        {
+          "id": "stored_data",
+          "label": "Dados Armazenados",
+          "value": 2.8,
+          "unit": "TB",
+          "trend": {
+            "direction": "up",
+            "value": 12,
+            "unit": "%"
+          }
+        },
+        {
+          "id": "dbt_project",
+          "label": "Projeto DBT",
+          "value": "dbt-latam"
+        },
+        {
+          "id": "last_load",
+          "label": "Última Carga",
+          "value": "2026-11-17T19:30:00-03:00",
+          "format": "DD/MM/YYYY HH:mm"
+        }
+      ],
+      "storage_by_country": {
+        "chart_type": "horizontal-bar",
+        "title": "Dados por País (TB)",
+        "unit": "TB",
+        "data": [
+          {
+            "country": "Brasil",
+            "value": 0.95
+          },
+          {
+            "country": "México",
+            "value": 0.62
+          },
+          {
+            "country": "Argentina",
+            "value": 0.48
+          },
+          {
+            "country": "Chile",
+            "value": 0.32
+          },
+          {
+            "country": "Colômbia",
+            "value": 0.31
+          }
+        ]
+      },
+      "platform_health": {
+        "title": "Plataforma de Dados LATAM",
+        "status": "healthy",
+        "attributes": [
+          "Confiabilidade",
+          "Escalabilidade",
+          "Performance"
+        ]
+      }
+    },
+    "interactions": {
+      "country_search": "Filtrar a tabela por sigla, país, ISO-3 ou responsável.",
+      "country_row_click": "Selecionar país e atualizar os indicadores e gráficos para o país selecionado.",
+      "navigation": "Alternar entre Visão Geral, Por País, Por Projeto e Qualidade.",
+      "refresh": "Atualizar dados, status do pipeline e horário da última atualização.",
+      "chart_click": "Selecionar um país no gráfico e aplicar filtro cruzado."
+    },
+    "data_contract": {
+      "principles": [
+        "Substituir todos os dados ilustrativos por dados provenientes das fontes oficiais.",
+        "Manter valores numéricos como números, não como strings formatadas.",
+        "Armazenar datas em ISO 8601 e formatar na camada de apresentação.",
+        "Definir claramente a unidade de armazenamento e o período de referência.",
+        "Exibir horário da última atualização e estado de atualização dos dados."
+      ],
+      "suggested_entities": [
+        "dim_country",
+        "dim_data_project",
+        "dim_data_source",
+        "fact_pipeline_execution",
+        "fact_data_mart_inventory",
+        "fact_storage_volume",
+        "fact_data_quality"
+      ]
+    },
+    "implementation_notes": {
+      "target_use": [
+        "Figma",
+        "Power BI",
+        "React",
+        "Streamlit",
+        "Dash",
+        " ferramentas de IA generativa"
+      ],
+      "important": "Este JSON descreve a especificação visual e funcional do dashboard. Ele não implementa sozinho a interface, as animações, as consultas ou as integrações.",
+      "recommended_integrations": [
+        "dbt artifacts",
+        "orquestrador ETL/ELT",
+        "catálogo de dados",
+        "data warehouse"
+      ],
+      "security": [
+        "Aplicar autenticação e autorização por perfil.",
+        "Não expor credenciais, tokens ou dados sensíveis no frontend.",
+        "Registrar auditoria das atualizações e execuções."
+      ]
+    }
+  }
+}
